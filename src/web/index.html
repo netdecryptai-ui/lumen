@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lumen-token" content="__LUMEN_TOKEN__">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b13">
+  <title>Lumen — System Care</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%235fe7f5'/%3E%3Cstop offset='1' stop-color='%239385ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M20 7l3.2 9.8L33 20l-9.8 3.2L20 33l-3.2-9.8L7 20l9.8-3.2L20 7z' fill='%2307101c'/%3E%3Ccircle cx='20' cy='20' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" data-route="overview" aria-label="Lumen home">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <span class="brand-text"><strong>Lumen</strong><small>System care</small></span>
+      </a>
+
+      <nav class="nav">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item" data-route="overview" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-overview"></use></svg><span class="nav-text">Overview</span>
+        </button>
+        <button class="nav-item" data-route="performance" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-performance"></use></svg><span class="nav-text">Performance</span>
+        </button>
+        <button class="nav-item" data-route="cleaner" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-cleaner"></use></svg><span class="nav-text">Storage cleaner</span>
+        </button>
+        <button class="nav-item" data-route="processes" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-processes"></use></svg><span class="nav-text">Processes</span>
+        </button>
+        <p class="nav-label">System</p>
+        <button class="nav-item" data-route="specs" type="button">
+          <svg class="ic" aria-hidden="true"><use href="#i-cpu"></use></svg><span class="nav-text">PC specs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="device-chip" title="This computer">
+          <span class="device-ic"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
+          <span class="device-info"><strong id="side-device">This PC</strong><small id="side-os">Windows</small></span>
+        </div>
+        <button class="quit-btn" id="quit-btn" type="button" title="Quit Lumen">
+          <svg class="ic" aria-hidden="true"><use href="#i-power"></use></svg><span class="nav-text">Quit Lumen</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open navigation">
+            <svg class="ic" aria-hidden="true"><use href="#i-menu"></use></svg>
+          </button>
+          <div class="crumbs"><span>Lumen</span><svg class="ic crumb-sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg><strong id="crumb-current">Overview</strong></div>
+        </div>
+        <div class="top-actions">
+          <button class="live-pill" id="live-pill" type="button" title="Pause or resume live updates" aria-label="Toggle live updates">
+            <span class="live-dot"></span><span id="live-label">Live</span>
+          </button>
+          <span class="top-divider"></span>
+          <span class="clock" id="clock">--:--:--</span>
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch color theme" title="Switch theme">
+            <svg class="ic" aria-hidden="true"><use id="theme-icon" href="#i-sun"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="view" id="view" aria-live="off"></div>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+  <div id="shutdown-root"></div>
+
+  <!-- Icon sprite (hand-drawn, stroke-based) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="lumen-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5fe7f5"/><stop offset=".52" stop-color="#7f9dff"/><stop offset="1" stop-color="#9385ff"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-logo" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="12" fill="url(#lumen-grad)"/>
+      <path d="M20 7l3.2 9.8L33 20l-9.8 3.2L20 33l-3.2-9.8L7 20l9.8-3.2L20 7z" fill="#07101c" fill-opacity=".9"/>
+      <circle cx="20" cy="20" r="3.4" fill="#fff"/>
+    </symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-performance" viewBox="0 0 24 24"><path d="M3 12h4l2.6-7 4.8 14 2.6-7h4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.6-7 4.8 14 2.6-7h4"/></symbol>
+    <symbol id="i-cleaner" viewBox="0 0 24 24"><path d="M11 3.5l1.9 4.8 4.8 1.9-4.8 1.9L11 17l-1.9-4.9-4.8-1.9 4.8-1.9L11 3.5z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></symbol>
+    <symbol id="i-processes" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5.5 9L12 15.5 18.5 9"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5v-13z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5V9H15"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4l2.1 2.4h7.5A2.2 2.2 0 0 1 21 9.6v7.2a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 16.8V7.2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 20h15"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-15M6 10.5l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7l4.5 4.5V21h-11.5V3z"/><path d="M13.5 3v4.5H18M9 12h6M9 15.5h6M9 19h4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M7.5 4.5v15M16.5 4.5v15M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10.5-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16.5" cy="15.5" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.4"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="5" rx="1.4"/><path d="M5.2 9v9.2A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 2-1.8V9M10 13h4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.2L12 13l8.7-4.8M12 13v9"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 9.5v4.5M12 17.2v.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.4l3.5 2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+    <symbol id="i-hard-drive" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M3 12h18M7 16h.02M11 16h.02M7 8.3h10"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 10.5V14M10 10.5V14M14 10.5V14M18 10.5V14M6.5 17v3M17.5 17v3"/></symbol>
+    <symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6" width="17" height="12" rx="2.2"/><circle cx="9" cy="12" r="2.7"/><path d="M14 9.5v5M15.5 11.2h2M15.5 13.5h2M19.5 10h2M19.5 14h2M6 18v2.5M15 18v2.5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4.5 11.8a10.5 10.5 0 0 1 15 0M7.8 15.2a6 6 0 0 1 8.4 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.2"/><path d="M22 10.5v3"/><path d="M6 10.5h5v3H6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2.8v9"/><path d="M7 6.5a8 8 0 1 0 10 0"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.2 6 4.2 9s-1.2 6-4.2 9c-3-3-4.2-6-4.2-9S9 6 12 3z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 3.5l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8M9.8 20v-5.5h4.4V20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.02M4 12h.02M4 18h.02"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 5H19v5.5M19 5l-8 8M18 14v4a1.8 1.8 0 0 1-1.8 1.8H6A1.8 1.8 0 0 1 4.2 18V7.8A1.8 1.8 0 0 1 6 6h4"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16M4.5 7.5L8 4l3.5 3.5M16 20V4M12.5 16.5L16 20l3.5-3.5"/></symbol>
+  </svg>
+</body>
+</html>
